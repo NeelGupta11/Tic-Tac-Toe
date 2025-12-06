@@ -1,0 +1,26 @@
+# Dockerfile
+FROM ubuntu:22.04
+
+# Install build tools and networking libs
+RUN apt-get update && apt-get install -y \
+    g++ \
+    make \
+    build-essential \
+    net-tools \
+    iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Work directory
+WORKDIR /app
+
+# Copy source code
+COPY . .
+
+# Compile C++ server
+RUN g++ server.cpp -o server -pthread
+
+# Expose port (Render will override this)
+EXPOSE 8080
+
+# Run the C++ server
+CMD ["./server"]
